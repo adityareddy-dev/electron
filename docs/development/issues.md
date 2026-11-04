@@ -44,6 +44,39 @@ a bug if it can be reproduced.
 
 See [How to create a Minimal, Complete, and Verifiable example](https://stackoverflow.com/help/mcve).
 
+### Why a minimal reproduction matters
+
+Maintainers need to run your test case to observe the behavior, investigate its
+cause, and verify a fix. A small, standalone example lets them spend that time on
+the issue itself. It also ensures that you and the maintainers are investigating
+the same behavior.
+
+Reducing your app to a test case can help you find the cause yourself. For example,
+removing a dependency might reveal that the behavior comes from that dependency
+rather than Electron.
+
+The team prioritizes reports with working reproductions. Reports without one may
+be closed if maintainers cannot investigate them.
+
+### Create a minimal reproduction
+
+1. Start with a new fiddle in [Electron Fiddle](https://www.electronjs.org/fiddle).
+2. Add only the code needed to trigger the issue. Include any required main,
+   preload, and renderer code so the example runs on its own.
+3. Remove unrelated dependencies, UI, and application logic. After each change,
+   run the fiddle again to confirm that it still reproduces the issue.
+4. Check the behavior with a [supported Electron version](../tutorial/electron-timelines.md#timeline).
+   Note the version and operating system you used, and write the exact steps to
+   trigger the issue, including the expected and actual results.
+5. Publish the fiddle as a GitHub gist and put its link in the issue's
+   **Testcase Gist URL** field. Verify that the published files contain everything
+   needed to reproduce the behavior.
+
+If the issue requires conditions that a fiddle cannot reproduce, explain those
+conditions in **Additional Information**. Provide the smallest runnable project
+and the commands needed to install, build, and run it. This helps maintainers evaluate the issue
+without having to reconstruct your application's setup.
+
 ## Triaging a Bug Report
 
 It's common for open issues to involve discussion. Some contributors may
